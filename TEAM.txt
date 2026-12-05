@@ -1,23 +1,23 @@
 // File with team details and who did which part of the code
 SECTION:       S05
 
-ZIP_FILE:      CS213_A3_Part1_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      CS213_A3_Part1_S05_20250438_20250350_20250377_20253070.zip
 
 ID1:           20250438
 NAME1:         Omar Mohamed Abdelazim Abdelmoaty
-FILES1:        
+FILES1:        Numerical.h, Numerical.cpp
 
 ID2:           20250350
 NAME2:         Abdelrahman Ahmed Morsy Kamel
-FILES2:        CPU.h, CPU.cpp
+FILES2:        InfinityXO.h, InfinityXO.cpp
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250377
+NAME3:         Abdelrahman Hesham Mohamed Mokhtar
+FILES3:        Numerical.h, Numerical.cpp
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20253070
+NAME4:         Ahmed Mohamed Daood Soliman
+FILES4:        InfinityXO.h, InfinityXO.cpp
 
 GITHUB:        https://github.com/moms-dua-driven/Board-Games
 VIDEO_DESIGN:  https://youtube.com/...
