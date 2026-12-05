@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S05
+
+ZIP_FILE:      CS213_A3_Part1_S05_ID1_ID2_ID3_ID4.zip
+
+ID1:           20250438
+NAME1:         Omar Mohamed Abdelazim Abdelmoaty
+FILES1:        
+
+ID2:           20250350
+NAME2:         Abdelrahman Ahmed Morsy Kamel
+FILES2:        CPU.h, CPU.cpp
+
+ID3:           20250003
+NAME3:         Full Name
+FILES3:        Machine.h, Machine.cpp
+
+ID4:           20250004
+NAME4:         Full Name
+FILES4:        A2-S05-IDs.cpp
+
+GITHUB:        https://github.com/moms-dua-driven/Board-Games
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
