@@ -4,6 +4,8 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "InfinityXO.h"
+#include "Numerical.h"
+
 
 void play_xo() {
   auto ui = std::make_shared<XOConsoleUI>();
@@ -24,6 +26,12 @@ void play_infinity_xo()
     game.run();
 }
 
+void play_numerical(){
+  // auto ui = make_shared<NumerConsolUI>();
+  auto board = std::make_shared<NumerBoard>();
+  // auto players = ui->setup_players();
+}
+
 int main() {
   while (true) {
     std::cout << "\n==============================\n"
@@ -31,6 +39,7 @@ int main() {
               << "==============================\n"
               << "1. Classic X-O (3x3)\n"
               << "2. Infinity X-O (3x3)\n"
+              << "3. Numerical X-O (3x3)\n"
               << "0. Exit\n"
               << "Choose a game: "
               << "NOva, Ahmed : ";
@@ -48,8 +57,11 @@ int main() {
         play_xo();
         break;
       case 2:
-          play_infinity_xo();
+        play_infinity_xo();
           break;
+      case 3:
+        play_numerical();
+        break;
       default:
         std::cout << "Invalid choice. Try again.\n";
         break;
