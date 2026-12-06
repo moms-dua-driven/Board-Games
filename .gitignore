@@ -70,4 +70,3 @@ Testing/
 
 *.clangd
 flake.lock
-*.nix

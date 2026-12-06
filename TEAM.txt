@@ -1,5 +1,5 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S05, S06
 
 ZIP_FILE:      CS213_A3_Part1_S05_20250438_20250350_20250377_20253070.zip
 
