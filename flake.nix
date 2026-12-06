@@ -126,6 +126,11 @@
         # this project actually needs.
         export NIX_LDFLAGS="-L${mingw.windows.mcfgthreads}/lib -L${mingw.windows.pthreads}/lib"
 
+        # Make MinGW runtime DLLs discoverable by Wine.
+        _mingw_gcc_dll_dir="$(dirname "$(x86_64-w64-mingw32-g++ -print-file-name=libstdc++-6.dll)")"
+        _mingw_mcfg_dll_dir="${mingw.windows.mcfgthreads}/bin"
+        export WINEPATH="$_mingw_gcc_dll_dir;$_mingw_mcfg_dll_dir''${WINEPATH:+;$WINEPATH}"
+
         if [ ! -e .clangd ]; then
           cp ${clangdYaml} .clangd
           echo "Created Windows clangd configuration."

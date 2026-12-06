@@ -70,3 +70,4 @@ Testing/
 
 *.clangd
 flake.lock
+.vscode
