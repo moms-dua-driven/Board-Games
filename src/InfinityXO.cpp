@@ -6,7 +6,7 @@
 #include <limits>
 #include <queue>
 #include <utility>
-#include <stack>
+
 
 using namespace bgf;
 using namespace std;
@@ -21,36 +21,32 @@ bool InfintyXOBoard::update_board(const Move<char>& move)
     int y = move.get_y();
     char symbol = move.get_symbol();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) {
-        return false;
-    }
+    if (!in_bounds(x, y) || board[x][y] != BLANK) {return false;}
 
+    MoveHistory record;
     if (symbol == 'X' && xMoves.size() == 3)
     {
+        record.old_position = xMoves.front();
         board[xMoves.front().first][xMoves.front().second] = BLANK;
         xMoves.pop();
         --n_moves;
     }
+
     if (symbol == 'O' && oMoves.size() == 3)
     {
+        record.old_position = oMoves.front();
         board[oMoves.front().first][oMoves.front().second] = BLANK;
         oMoves.pop();
         --n_moves;
     }
 
-
     board[x][y] = symbol;
 
-    if (symbol == 'X' && xMoves.size() <= 3)
-    {
-        xMoves.push({ x, y });
-    }
-    if (symbol == 'O' && oMoves.size() <= 3)
-    {
-        oMoves.push({ x, y });
-    }
+    if (symbol == 'X') {xMoves.emplace(x, y);}
+    else {oMoves.emplace(x, y);}
 
     ++n_moves;
+    history.push(record);
 
     return true;
 
@@ -60,14 +56,60 @@ bool InfintyXOBoard::update_board(const Move<char>& move)
 bool InfintyXOBoard::undo_move(const Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
+    char symbol = move.get_symbol();
+    if (!in_bounds(x, y) || board[x][y] != symbol || history.empty()) {return false;}
+    MoveHistory record =history.back();
+    if (record.x != x || record.y != y || record.symbol != symbol){return false;}//check if history.back() have the complete info
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
-        return false;
+    // Remove the newest history record
+    for (int i = 0; i < history.size()- 1; ++i)//rotating the
+    {
+        history.push(history.front());
+        history.pop();
     }
 
+    history.pop();
+
+    // Remove the newly placed mark
     board[x][y] = BLANK;
     --n_moves;
+
+    queue<pair<int, int>>* moves =(symbol == 'X') ? &xMoves : &oMoves;
+
+    // Remove the newest position from the player's queue
+    int qSize = moves->size();
+
+    for (int i = 0; i < qSize - 1; ++i)
+    {
+        moves->push(moves->front());
+        moves->pop();
+    }
+
+    if (!moves->empty()) {
+        moves->pop();
+    }
+
+    // Restore the removed old mark, if there was one
+    if (record.removed)
+    {
+        auto old = record.old_position;
+
+        board[old.first][old.second] = symbol;
+
+        queue<pair<int, int>> restored;
+        restored.push(old);
+
+        while (!moves->empty())
+        {
+            restored.push(moves->front());
+            moves->pop();
+        }
+
+        moves->swap(restored);
+    }
+
     return true;
+
 }
 
 
@@ -111,7 +153,7 @@ vector<Move<char>> InfintyXOBoard::get_valid_moves(char symbol) const
 }
 
 
-
+constexpr int MAX_DEPTH = 6;
 InfintyXOMinimaxPlayer::InfintyXOMinimaxPlayer(string name, char symbol)
     : Player<char>(move(name), symbol, PlayerType::AI) {}
 
@@ -126,6 +168,7 @@ int InfintyXOMinimaxPlayer::minimax(Board<char>& sim_board, int depth, bool is_m
     if (sim_board.is_win(self_probe)) return 10 - depth;
     if (sim_board.is_win(opp_probe)) return depth - 10;
     if (sim_board.is_draw(self_probe)) return 0;
+    if (depth >=MAX_DEPTH) return 0;
 
     if (is_maximizing) {
         int best_score = numeric_limits<int>::min();

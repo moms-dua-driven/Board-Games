@@ -20,6 +20,15 @@ private:
     static constexpr char BLANK = ' ';
     queue <pair<int, int>> xMoves;
     queue <pair<int, int>> oMoves;
+    class MoveHistory {
+        public:
+        int x, y;
+        char symbol;
+        bool removed;
+        pair<int, int> old_position;
+    };
+
+    queue<MoveHistory> history;
 
 public:
     InfintyXOBoard();
@@ -50,7 +59,6 @@ public:
 
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;
-
 
 };
 

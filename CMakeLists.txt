@@ -30,9 +30,8 @@ target_include_directories(
     PRIVATE "${CMAKE_SOURCE_DIR}/include"
 )
 
-# Windows/MinGW: static link to avoid missing runtime DLLs under Wine
+# Link the Windows APIs used by the Win32 UI.
 if(MINGW OR CMAKE_CXX_COMPILER MATCHES "mingw|w64")
-    target_link_options(${PROJECT_NAME} PRIVATE -static)
     target_link_libraries(
         ${PROJECT_NAME}
         PRIVATE
@@ -42,7 +41,5 @@ if(MINGW OR CMAKE_CXX_COMPILER MATCHES "mingw|w64")
             comdlg32
             ole32
             uuid
-            pthread
-            mcfgthread
     )
 endif()
