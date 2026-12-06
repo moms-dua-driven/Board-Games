@@ -41,8 +41,7 @@ int main() {
               << "2. Infinity X-O (3x3)\n"
               << "3. Numerical X-O (3x3)\n"
               << "0. Exit\n"
-              << "Choose a game: "
-              << "NOva, Ahmed : ";
+              << "Choose a game: ";
     int choice;
     if (!(std::cin >> choice)) {
       std::cin.clear();
