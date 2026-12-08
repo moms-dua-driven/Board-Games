@@ -6,7 +6,8 @@
 #include <optional>
 #include <string>
 #include <vector>
-#include <queue>
+
+
 
 using namespace bgf;
 using namespace std;
@@ -18,17 +19,15 @@ class InfintyXOBoard : public Board<char>
 private:
 
     static constexpr char BLANK = ' ';
-    queue <pair<int, int>> xMoves;
-    queue <pair<int, int>> oMoves;
     class MoveHistory {
         public:
         int x, y;
         char symbol;
-        bool removed;
-        pair<int, int> old_position;
+        bool removed=false;
+        pair<int, int> old_position{-1,-1};
     };
-
-    queue<MoveHistory> history;
+    vector<pair<int,int>> xMoves, oMoves;
+    vector<MoveHistory> history;
 
 public:
     InfintyXOBoard();

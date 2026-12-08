@@ -24,29 +24,25 @@ bool InfintyXOBoard::update_board(const Move<char>& move)
     if (!in_bounds(x, y) || board[x][y] != BLANK) {return false;}
 
     MoveHistory record;
-    if (symbol == 'X' && xMoves.size() == 3)
-    {
-        record.old_position = xMoves.front();
-        board[xMoves.front().first][xMoves.front().second] = BLANK;
-        xMoves.pop();
-        --n_moves;
-    }
-
-    if (symbol == 'O' && oMoves.size() == 3)
-    {
-        record.old_position = oMoves.front();
-        board[oMoves.front().first][oMoves.front().second] = BLANK;
-        oMoves.pop();
-        --n_moves;
-    }
+       record.x = x;
+        record.y = y;
+        record.symbol = symbol;
+        vector<pair<int,int>>& q = (symbol == 'X') ? xMoves : oMoves;
+       if (q.size() == 3)
+       {
+           record.removed = true;
+           record.old_position = q[0];
+           board[q[0].first][q[0].second] = BLANK;
+           q.erase(q.begin());
+           --n_moves;
+       }
 
     board[x][y] = symbol;
+    q.push_back(make_pair(x, y));
 
-    if (symbol == 'X') {xMoves.emplace(x, y);}
-    else {oMoves.emplace(x, y);}
 
     ++n_moves;
-    history.push(record);
+    history.push_back(record);
 
     return true;
 
@@ -61,51 +57,20 @@ bool InfintyXOBoard::undo_move(const Move<char>& move) {
     MoveHistory record =history.back();
     if (record.x != x || record.y != y || record.symbol != symbol){return false;}//check if history.back() have the complete info
 
-    // Remove the newest history record
-    for (int i = 0; i < history.size()- 1; ++i)//rotating the
-    {
-        history.push(history.front());
-        history.pop();
-    }
-
-    history.pop();
+    history.pop_back();
 
     // Remove the newly placed mark
     board[x][y] = BLANK;
     --n_moves;
 
-    queue<pair<int, int>>* moves =(symbol == 'X') ? &xMoves : &oMoves;
-
-    // Remove the newest position from the player's queue
-    int qSize = moves->size();
-
-    for (int i = 0; i < qSize - 1; ++i)
-    {
-        moves->push(moves->front());
-        moves->pop();
-    }
-
-    if (!moves->empty()) {
-        moves->pop();
-    }
-
+    vector<pair<int,int>>& q = (symbol == 'X') ? xMoves : oMoves;
+    q.pop_back();
     // Restore the removed old mark, if there was one
     if (record.removed)
     {
-        auto old = record.old_position;
-
-        board[old.first][old.second] = symbol;
-
-        queue<pair<int, int>> restored;
-        restored.push(old);
-
-        while (!moves->empty())
-        {
-            restored.push(moves->front());
-            moves->pop();
-        }
-
-        moves->swap(restored);
+        board[record.old_position.first][record.old_position.second] = symbol;
+        q.insert(q.begin(), record.old_position);
+        ++n_moves;
     }
 
     return true;
