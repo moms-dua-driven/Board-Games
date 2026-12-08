@@ -7,7 +7,7 @@
 using namespace bgf;
 using namespace std;
 
-class NumerBoard : public Board<int>/*,public Board<char>*/ {
+class NumerBoard : public Board<int> {
 private:
     static constexpr int BLANK = 0;
 
