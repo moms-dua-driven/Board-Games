@@ -4,7 +4,7 @@
 
 #include <iostream>
 
-void play_xo() {
+void play_Num() {
     auto ui = std::make_shared<NumerConsolUI>();
     auto board = std::make_shared<NumerBoard>();
     auto players = ui->setup_players();
@@ -15,17 +15,12 @@ void play_xo() {
 
 int main() {
     while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+        cout << "1. Numerical_tic tac toe (3x3)\n" << "0. Exit\n" << "Choose a game: ";
 
         int choice;
-        if (!(std::cin >> choice)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
 
@@ -33,10 +28,10 @@ int main() {
 
         switch (choice) {
         case 1:
-            play_xo();
+            play_Num();
             break;
         default:
-            std::cout << "Invalid choice. Try again.\n";
+            cout << "Invalid choice. Try again.\n";
             break;
         }
     }
