@@ -8,10 +8,10 @@ using namespace bgf;
 using namespace std;
 
 class NumerBoard : public Board<int> {
-    private:
-    static constexpr char BLANK = ' ';
-    
-    public:
+private:
+    static constexpr char BLANK = 0;
+
+public:
     NumerBoard();
 
     bool update_board(const Move<int>& move) override;
@@ -23,16 +23,24 @@ class NumerBoard : public Board<int> {
     vector<Move<int>> get_valid_moves(int symbol) const override;
 };
 
+/***********************************/
+
 class NumerMinimaxPlayer : public Player<int> {
 private:
-    int opponent_symbol();
-    int minimax(Board<char>& sim_board, int depth, bool is_maximizing) const;
+    static constexpr int MAX_DEPTH = 5;
+    static constexpr int INF = 1000;
+
+    int opponent_symbol() const;
+    int minimax(Board<int>& sim_board, int depth, bool is_maximizing,
+                int alpha, int beta) const;
 
 public:
     NumerMinimaxPlayer(string name, int symbol);
 
     optional<Move<int>> choose_move() override;
 };
+
+/***********************************/
 
 class NumerConsolUI : public ConsoleUI<int> {
 public:

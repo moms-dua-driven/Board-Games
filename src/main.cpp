@@ -27,9 +27,12 @@ void play_infinity_xo()
 }
 
 void play_numerical(){
-  // auto ui = make_shared<NumerConsolUI>();
-  auto board = std::make_shared<NumerBoard>();
-  // auto players = ui->setup_players();
+  auto ui = make_shared<NumerConsolUI>();
+  auto board = make_shared<NumerBoard>();
+  auto players = ui->setup_players();
+
+  bgf::GameEngine<int> game(board, players, ui);
+  game.run();
 }
 
 int main() {
