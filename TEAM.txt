@@ -1,7 +1,7 @@
 // File with team details and who did which part of the code
 SECTION:       S05, S06
 
-ZIP_FILE:      CS213_A3_Part1_S05_20250438_20250350_20250377_20253070.zip
+ZIP_FILE:      A3_S05_Part1_Esraa_20250438_20250350_20250377_20253070.zip
 
 ID1:           20250438
 NAME1:         Omar Mohamed Abdelazim Abdelmoaty
