@@ -15,7 +15,7 @@ void play_Num() {
 
 int main() {
     while (true) {
-        cout << "1. Numerical_tic tac toe (3x3)\n" << "0. Exit\n" << "Choose a game: ";
+        cout << "\n1. Numerical_tic tac toe (3x3)\n" << "0. Exit\n" << "Choose a game: ";
 
         int choice;
         if (!(cin >> choice)) {
