@@ -3,6 +3,7 @@
 
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "SUS.h"
 #include "InfinityXO.h"
 #include "Numerical.h"
 
@@ -26,12 +27,23 @@ void play_infinity_xo()
     game.run();
 }
 
+
 void play_numerical(){
   auto ui = make_shared<NumerConsolUI>();
   auto board = make_shared<NumerBoard>();
   auto players = ui->setup_players();
 
   bgf::GameEngine<int> game(board, players, ui);
+  game.run();
+}
+
+void play_SUS()
+{
+  auto ui = std::make_shared<SUSConsoleUI>();
+  auto board = std::make_shared<SUSBoard>();
+  auto players = ui->setup_players();
+
+  bgf::GameEngine<char> game(board, players, ui);
   game.run();
 }
 
@@ -43,6 +55,7 @@ int main() {
               << "1. Classic X-O (3x3)\n"
               << "2. Infinity X-O (3x3)\n"
               << "3. Numerical X-O (3x3)\n"
+              << "4. SUS (3x3)\n"
               << "0. Exit\n"
               << "Choose a game: ";
     int choice;
@@ -63,6 +76,9 @@ int main() {
           break;
       case 3:
         play_numerical();
+        break;
+      case 4:
+        play_SUS();
         break;
       default:
         std::cout << "Invalid choice. Try again.\n";
