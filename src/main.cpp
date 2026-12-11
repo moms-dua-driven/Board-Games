@@ -6,7 +6,14 @@
 #include "SUS.h"
 #include "InfinityXO.h"
 #include "Numerical.h"
-
+#include "Four in a row.h"
+void play_connect4() {
+  auto ui = std::make_shared<Connect4_ConsoleUI>();
+  auto board = std::make_shared<Connect4_Board>();
+  auto players = ui->setup_players();
+  bgf::GameEngine<char> game(board, players, ui);
+  game.run();
+}
 
 void play_xo() {
   auto ui = std::make_shared<XOConsoleUI>();
@@ -56,6 +63,7 @@ int main() {
               << "2. Infinity X-O (3x3)\n"
               << "3. Numerical X-O (3x3)\n"
               << "4. SUS (3x3)\n"
+              << "5. Connect4 (6x7)\n"
               << "0. Exit\n"
               << "Choose a game: ";
     int choice;
@@ -79,6 +87,9 @@ int main() {
         break;
       case 4:
         play_SUS();
+        break;
+      case 5:
+        play_connect4();
         break;
       default:
         std::cout << "Invalid choice. Try again.\n";

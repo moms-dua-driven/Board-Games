@@ -16,7 +16,8 @@ project(${PROJECT_NAME} VERSION 1.0 LANGUAGES CXX)
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
 
 # Executable
-add_executable(${PROJECT_NAME} ${SOURCES})
+add_executable(${PROJECT_NAME} ${SOURCES}
+        "src/Four in a row.cpp")
 
 # Binary output directory (project root/bin)
 set_target_properties(
