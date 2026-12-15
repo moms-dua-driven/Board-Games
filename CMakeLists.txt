@@ -1,51 +1,72 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.16)
 
-# Variables
-set(PROJECT_NAME MyProject)
-set(CMAKE_CXX_STANDARD 17)
+project(gamesGUI VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Export compile_commands.json
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
-# Project configuration
-project(${PROJECT_NAME} VERSION 1.0 LANGUAGES CXX)
-
-# Find source files recursively
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
-
-# Executable
-add_executable(${PROJECT_NAME} ${SOURCES}
-        "src/Four in a row.cpp"
-        src/khamsa.cpp
-        include/word_tictactoe.h
-        include/MisereXO.h
-        src/Pyramid.cpp
-        src/MemoryXO.cpp)
-
-# Binary output directory (project root/bin)
-set_target_properties(
-    ${PROJECT_NAME}
-    PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+set(PROJECT_SOURCES
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+    BoardGame_Framework.h
+    XO_Game.h
+    XO_Game.cpp
+    khamsa.h
+    khamsa.cpp
+    word_tictactoe.h
+    word_tictactoe.cpp
+    Numerical.h
+    Numerical.cpp
 )
 
-# Include directories
-target_include_directories(
-    ${PROJECT_NAME}
-    PRIVATE "${CMAKE_SOURCE_DIR}/include"
-)
-
-# Link the Windows APIs used by the Win32 UI.
-if(MINGW OR CMAKE_CXX_COMPILER MATCHES "mingw|w64")
-    target_link_libraries(
-        ${PROJECT_NAME}
-        PRIVATE
-            gdi32
-            user32
-            kernel32
-            comdlg32
-            ole32
-            uuid
+if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
+    qt_add_executable(gamesGUI
+        MANUAL_FINALIZATION
+        ${PROJECT_SOURCES}
+        dic.txt
     )
+else()
+    if(ANDROID)
+        add_library(gamesGUI SHARED
+            ${PROJECT_SOURCES}
+        )
+    else()
+        add_executable(gamesGUI
+            ${PROJECT_SOURCES}
+        )
+    endif()
+endif()
+
+target_link_libraries(gamesGUI PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+
+if(${QT_VERSION} VERSION_LESS 6.1.0)
+  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.gamesGUI)
+endif()
+set_target_properties(gamesGUI PROPERTIES
+    ${BUNDLE_ID_OPTION}
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+include(GNUInstallDirs)
+install(TARGETS gamesGUI
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+if(QT_VERSION_MAJOR EQUAL 6)
+    qt_finalize_executable(gamesGUI)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dic.txt ${CMAKE_CURRENT_BINARY_DIR}/dic.txt COPYONLY)
 endif()
