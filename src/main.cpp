@@ -7,6 +7,12 @@
 #include "InfinityXO.h"
 #include "Numerical.h"
 #include "Four in a row.h"
+#include "khamsa.h"
+#include "word_tictactoe.h"
+#include "MisereXO.h"
+#include "Pyramid.h"
+#include "MemoryXO.h"
+
 void play_connect4() {
   auto ui = std::make_shared<Connect4_ConsoleUI>();
   auto board = std::make_shared<Connect4_Board>();
@@ -54,6 +60,46 @@ void play_SUS()
   game.run();
 }
 
+void play_khamsa() {
+   auto ui = std::make_shared<khamsa_consoleUI>();
+   auto board = std::make_shared<khamsa_board>();
+   auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+}
+
+ void play_word_tictactoe() {
+   auto ui = std::make_shared<word_consoleUI>();
+   auto board = std::make_shared<word_board>();
+   auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+ }
+
+ void play_misere() {
+   auto ui = std::make_shared<MisereConsoleUI>();
+   auto board = std::make_shared<MisereBoard>();
+   auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+ }
+
+ void play_pyramid() {
+   auto ui = std::make_shared<PyramidConsoleUI>();
+   auto board = std::make_shared<PyramidBoard>();
+   auto players = ui->setup_players();
+   bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+ }
+
+void play_MemoryXO() {
+  auto ui = std::make_shared<Memory_XOConsoleUI>();
+  auto board = std::make_shared<Memory_XOBoard>();
+  auto players = ui->setup_players();
+  bgf::GameEngine<char> game(board, players, ui);
+  game.run();
+}
+
 int main() {
   while (true) {
     std::cout << "\n==============================\n"
@@ -64,6 +110,11 @@ int main() {
               << "3. Numerical X-O (3x3)\n"
               << "4. SUS (3x3)\n"
               << "5. Connect4 (6x7)\n"
+              << "6. Khamsa (5x5)\n"
+              << "7. Word Tic-Tac-Toe (3x3)\n"
+              << "8. Misere X-O (3x3)\n"
+              << "9. Pyramid X-O\n"
+              <<"10. Memory X-O\n"
               << "0. Exit\n"
               << "Choose a game: ";
     int choice;
@@ -90,6 +141,21 @@ int main() {
         break;
       case 5:
         play_connect4();
+        break;
+      case 6:
+        play_khamsa();
+        break;
+      case 7:
+        play_word_tictactoe();
+        break;
+      case 8:
+        play_misere();
+        break;
+      case 9:
+        play_pyramid();
+        break;
+      case 10:
+        play_MemoryXO();
         break;
       default:
         std::cout << "Invalid choice. Try again.\n";

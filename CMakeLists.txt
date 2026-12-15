@@ -17,7 +17,12 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
 
 # Executable
 add_executable(${PROJECT_NAME} ${SOURCES}
-        "src/Four in a row.cpp")
+        "src/Four in a row.cpp"
+        src/khamsa.cpp
+        include/word_tictactoe.h
+        include/MisereXO.h
+        src/Pyramid.cpp
+        src/MemoryXO.cpp)
 
 # Binary output directory (project root/bin)
 set_target_properties(
