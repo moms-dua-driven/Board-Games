@@ -52,19 +52,20 @@ bool NumerBoard::undo_move(const Move<int>& move) {
     return true;
 }
 
+bool line_wins(int a, int b, int c) {
+    return a != 0 && b != 0 && c != 0 && a + b + c == 15;
+}
+
 bool NumerBoard::is_win(const Player<int>& player) const {
-    int s = player.get_symbol();
+    (void)player; // Any completed line summing to 15 wins for whoever just moved.
 
-    for (int i = 0; i < 3; ++i){
-
-        if ((board[i][0] + board[i][1] + board[i][2] == 15) ||
-            (board[0][i] + board[1][i] + board[2][i] == 15)){
-                return true;
-            }
+    for (int i = 0; i < 3; ++i) {
+        if (line_wins(board[i][0], board[i][1], board[i][2])) return true;
+        if (line_wins(board[0][i], board[1][i], board[2][i])) return true;
     }
 
-    return (board[0][0] + board[1][1] + board[2][2] == 15) ||
-            (board[0][2] + board[1][1] + board[2][0] == 15);
+    return line_wins(board[0][0], board[1][1], board[2][2]) ||
+           line_wins(board[0][2], board[1][1], board[2][0]);
 }
 
 bool NumerBoard::is_draw(const Player<int>& player) const {
@@ -121,19 +122,6 @@ vector<Move<int>> NumerBoard::get_valid_moves(int symbol) const {
         }
 
     }
-    /**********************************************/
-
-
-
-    // moves.reserve(9 - n_moves);
-
-    // for (int i = 0; i < rows; ++i){
-    //     for (int j = 0; j < columns; ++j){
-    //         if (board[i][j] == BLANK) {
-    //             moves.emplace_back(i, j, symbol);
-    //         }
-    //     }
-    // }
     return moves;
 }
 
@@ -293,14 +281,14 @@ optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
 
         cin.ignore();
 
-        cout << "Invalid input. Please enter two numbers between 0 and 2 and no thing put in this cell: ";
+        cout << "That cell is out of range or already taken. Try again: ";
     }
 
 
 
     if(player.get_symbol() == 'O'){
 
-        cout << "Enter an ODD number from 1 to 9 and you didn't choose it before: ";
+        cout << "Enter an ODD number from 1 to 9 that was not used before: ";
         cin.ignore();
         cin.clear();
         while(!(cin >> num) || num > 9 || num < 1 || num % 2 == 0 || std::find(ODD.begin(), ODD.end(), num) != ODD.end()){
@@ -309,7 +297,7 @@ optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
 
             cin.clear();
 
-            cout << "Enter an ODD number from 1 to 9 and you didn't choose it before: ";
+            cout << "Invalid or already used number. Try again: ";
 
         }
 
@@ -319,7 +307,7 @@ optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
 
     if(player.get_symbol() == 'E'){
 
-        cout << "Enter an even number from 2 to 8 and you didn't choose it before: ";
+        cout << "Enter an even number from 2 to 8 that was not used before: ";
 
         cin.clear();
 
@@ -329,7 +317,7 @@ optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
 
             cin.ignore();
 
-            cout << "Enter an even number from 2 to 8 and you didn't choose it before: ";
+            cout << "Invalid or already used number. Try again: ";
 
         }
 
