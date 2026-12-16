@@ -117,6 +117,8 @@
         wgcc
         wgpp
         wine
+        pkgs.cmake
+        pkgs.gnumake
       ];
 
       shellHook = ''
@@ -125,6 +127,10 @@
         # it into nonexistent -L arguments. Replace it with the library dirs
         # this project actually needs.
         export NIX_LDFLAGS="-L${mingw.windows.mcfgthreads}/lib -L${mingw.windows.pthreads}/lib"
+
+        # Default to MinGW cross-compilers so cmake builds Windows binaries.
+        export CC=x86_64-w64-mingw32-gcc
+        export CXX=x86_64-w64-mingw32-g++
 
         # Make MinGW runtime DLLs discoverable by Wine.
         _mingw_gcc_dll_dir="$(dirname "$(x86_64-w64-mingw32-g++ -print-file-name=libstdc++-6.dll)")"
