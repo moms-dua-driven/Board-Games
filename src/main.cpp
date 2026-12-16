@@ -119,6 +119,7 @@ int main() {
               << "Choose a game: ";
     int choice;
     if (!(std::cin >> choice)) {
+      if (std::cin.eof()) break;
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
       continue;

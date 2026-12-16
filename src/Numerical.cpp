@@ -307,7 +307,7 @@ optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
 
     if(player.get_symbol() == 'E'){
 
-        cout << "Enter an even number from 2 to 8 that was not used before: ";
+        cout << "Enter an EVEN number from 2 to 8 that was not used before: ";
 
         cin.clear();
 
