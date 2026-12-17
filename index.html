@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCAI Board Games</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="retro-button blue" id="menuButton" type="button"><span>←</span> Back to menu</button>
+      <div class="topbar-center">
+        <span class="brand-kicker">FCAI</span>
+        <strong>Board Games</strong>
+      </div>
+      <div class="turn-panel" id="turnPanel">
+        <span>Current turn</span>
+        <strong id="turnName">Player X</strong>
+        <small id="turnHint">Choose a column</small>
+      </div>
+      <div class="player-dots" aria-hidden="true">
+        <span class="player-dot cyan">●</span>
+        <span class="player-dot green">●</span>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="players-panel panel">
+        <h2>Players</h2>
+        <div class="panel-line"></div>
+        <article class="player-card active" id="playerOneCard">
+          <span class="avatar cyan-avatar">X</span>
+          <div>
+            <strong id="playerOneName">Player X</strong>
+            <small id="playerOneType">Human · X</small>
+          </div>
+        </article>
+        <article class="player-card" id="playerTwoCard">
+          <span class="avatar green-avatar">O</span>
+          <div>
+            <strong id="playerTwoName">Smart AI</strong>
+            <small id="playerTwoType">AI · O</small>
+          </div>
+        </article>
+      </aside>
+
+      <section class="board-stage" id="boardStage" aria-label="Connect Four board">
+        <div class="board-caption">
+          <span>Connect Four</span>
+          <small id="moveCount">0 moves</small>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="board"></div>
+        </div>
+      </section>
+
+      <aside class="activity-panel panel">
+        <h2>Game log</h2>
+        <div class="panel-line"></div>
+        <div class="log-list" id="logList">
+          <p>New game started.</p>
+        </div>
+        <div class="score-table" id="scoreTable" hidden>
+          <h3 id="scoreTitle">Scores</h3>
+          <div class="score-row">
+            <span id="scoreNameOne">Player 1</span>
+            <strong id="scoreOne">0</strong>
+          </div>
+          <div class="score-row">
+            <span id="scoreNameTwo">Player 2</span>
+            <strong id="scoreTwo">0</strong>
+          </div>
+        </div>
+        <button class="retro-button coral full" id="restartButton" type="button">Restart game</button>
+      </aside>
+    </section>
+  </main>
+
+  <section class="overlay visible" id="menuOverlay" aria-label="Game menu">
+    <div class="menu-card">
+      <span class="brand-kicker">FCAI</span>
+      <h1>Board Games</h1>
+      <p class="menu-subtitle">Choose a classic, then invite a friend or the smart AI.</p>
+      <div class="game-grid">
+        <button class="game-card featured" data-game="connect4" type="button">
+          <span class="game-symbol">●</span>
+          <strong>Connect Four</strong>
+          <small>Drop discs and align four</small>
+        </button>
+        <button class="game-card" data-game="xo" type="button">
+          <span class="game-symbol">X</span>
+          <strong>Classic X-O</strong>
+          <small>Three in a row</small>
+        </button>
+        <button class="game-card" data-game="infinity" type="button">
+          <span class="game-symbol">∞</span>
+          <strong>Infinity X-O</strong>
+          <small>Each player keeps three moves</small>
+        </button>
+        <button class="game-card" data-game="sus" type="button">
+          <span class="game-symbol">S</span>
+          <strong>SUS</strong>
+          <small>Score the best SUS sequences</small>
+        </button>
+        <button class="game-card" data-game="numerical" type="button">
+          <span class="game-symbol">3</span>
+          <strong>Numerical X-O</strong>
+          <small>Odd and even number strategy</small>
+        </button>
+        <button class="game-card" data-game="khamsa" type="button">
+          <span class="game-symbol">K</span>
+          <strong>Khamsa</strong>
+          <small>Five-by-five strategy</small>
+        </button>
+        <button class="game-card" data-game="word" type="button">
+          <span class="game-symbol">A</span>
+          <strong>Word Tic-Tac-Toe</strong>
+          <small>Build a three-letter word</small>
+        </button>
+        <button class="game-card" data-game="misere" type="button">
+          <span class="game-symbol">Ø</span>
+          <strong>Misère X-O</strong>
+          <small>Avoid making three</small>
+        </button>
+        <button class="game-card" data-game="pyramid" type="button">
+          <span class="game-symbol">▲</span>
+          <strong>Pyramid X-O</strong>
+          <small>Pyramid-shaped board</small>
+        </button>
+        <button class="game-card" data-game="memory" type="button">
+          <span class="game-symbol">?</span>
+          <strong>Memory X-O</strong>
+          <small>Remember hidden positions</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay" id="setupOverlay" aria-label="Connect Four setup">
+    <form class="setup-card" id="setupForm">
+      <span class="brand-kicker" id="setupGameName">Connect Four</span>
+      <h2>Set up players</h2>
+      <div class="player-setup-grid">
+        <fieldset class="player-setup-card">
+          <legend>Player 1</legend>
+          <label>Name
+            <input id="playerOneInput" type="text" value="Player X" maxlength="24">
+          </label>
+          <label>Type
+            <select id="playerOneMode">
+              <option value="human" selected>Human</option>
+              <option value="random">Random Computer</option>
+              <option value="smart">Smart AI</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset class="player-setup-card">
+          <legend>Player 2</legend>
+          <label>Name
+            <input id="playerTwoInput" type="text" value="Smart AI" maxlength="24">
+          </label>
+          <label>Type
+            <select id="playerTwoMode">
+              <option value="human">Human</option>
+              <option value="random">Random Computer</option>
+              <option value="smart" selected>Smart AI</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+      <button class="retro-button coral full" type="submit">Start game</button>
+    </form>
+  </section>
+
+  <section class="overlay" id="resultOverlay" aria-label="Game result">
+    <div class="result-card">
+      <span class="brand-kicker">Match complete</span>
+      <h2 id="resultTitle">Player X wins!</h2>
+      <div class="result-actions">
+        <button class="retro-button yellow" id="playAgainButton" type="button">Play again</button>
+        <button class="retro-button blue" id="resultMenuButton" type="button">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay" id="numberOverlay" aria-label="Choose a number">
+    <div class="result-card number-card">
+      <span class="brand-kicker" id="numberPlayerName">Choose your number</span>
+      <h2 id="numberPrompt">Select an unused odd number</h2>
+      <div class="number-options" id="numberOptions"></div>
+      <button class="retro-button blue full" id="cancelNumberButton" type="button">Cancel move</button>
+    </div>
+  </section>
+
+  <script src="./qwebchannel.js"></script>
+  <script src="./word-dictionary.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

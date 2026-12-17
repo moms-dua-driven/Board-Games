@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/gui">
+        <file>index.html</file>
+        <file>styles.css</file>
+        <file>app.js</file>
+        <file>word-dictionary.js</file>
+        <file>qwebchannel.js</file>
+        <file alias="dic.txt">../dic.txt</file>
+    </qresource>
+</RCC>
