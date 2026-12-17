@@ -13,7 +13,6 @@ private:
     static constexpr char BLANK = ' ';
 
 public:
-    array<int,7>current_row{};
     Connect4_Board();
 
     bool update_board(const bgf::Move<char>& move) override;
@@ -39,7 +38,6 @@ public:
 
 class Connect4_ConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    array<int,7>current_row{};
     Connect4_ConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;

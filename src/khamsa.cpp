@@ -118,6 +118,39 @@ bool khamsa_board::is_draw(const Player<char>& player) const{
 
 }
 
+int khamsa_board::get_score(char symbol) const {
+    int score = 0;
+    for (int row = 0; row < rows; ++row) {
+        for (int column = 0; column < columns; ++column) {
+            if (board[row][column] != symbol) {
+                continue;
+            }
+
+            if (column < columns - 2 &&
+                board[row][column + 1] == symbol &&
+                board[row][column + 2] == symbol) {
+                ++score;
+            }
+            if (row < rows - 2 &&
+                board[row + 1][column] == symbol &&
+                board[row + 2][column] == symbol) {
+                ++score;
+            }
+            if (row < rows - 2 && column < columns - 2 &&
+                board[row + 1][column + 1] == symbol &&
+                board[row + 2][column + 2] == symbol) {
+                ++score;
+            }
+            if (row < rows - 2 && column >= 2 &&
+                board[row + 1][column - 1] == symbol &&
+                board[row + 2][column - 2] == symbol) {
+                ++score;
+            }
+        }
+    }
+    return score;
+}
+
 unique_ptr<Board<char>> khamsa_board::clone() const{
 
     return make_unique<khamsa_board>(*this);

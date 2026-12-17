@@ -5,7 +5,7 @@
 
 namespace {
 
-constexpr int MAX_SEARCH_DEPTH = 6;
+constexpr int MAX_SEARCH_DEPTH = 8;
 
 int score_window(const std::vector<std::vector<char>>& matrix, int row, int column,
     int row_step, int column_step, char player, char opponent) {
@@ -272,13 +272,27 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> Connect4_ConsoleUI::setup_play
 
 std::optional<bgf::Move<char>> Connect4_ConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int y;
-    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()<< "), enter y(0 to 6): ";
+    const bgf::Board<char>* board = player.get_board_ptr();
 
-    while (!(std::cin >> y) || y < 0 || y > 6) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter y(0 to 6): ";
+    while (true) {
+        std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+                  << "), enter column (0 to 6): ";
+
+        if (!(std::cin >> y) || y < 0 || y > 6) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid input.";
+            continue;
+        }
+
+        if (board) {
+            const auto moves = board->get_valid_moves(player.get_symbol());
+            for (const auto& move : moves) {
+                if (move.get_y() == y) {
+                    return move;
+                }
+            }
+            std::cout << "That column is full.";
+        }
     }
-
-    return bgf::Move<char>(6-(++current_row[y]), y, player.get_symbol());
 }

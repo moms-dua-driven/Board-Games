@@ -1,40 +1,27 @@
 #include "Numerical.h"
-#include <vector>
 #include <algorithm>
-
-
-
-vector<int> ODD{};
-vector<int> EVEN{};
-
-vector<int> AI_ODD{1,3,5,7,9};
-vector<int> AI_EVEN{2,4,6,8};
+#include <iostream>
+#include <limits>
 
 
 // =========== Board ===========
 NumerBoard::NumerBoard() : Board<int>(3, 3, BLANK){
-
-    /***********************************/
-
-    ODD.clear();
-    EVEN.clear();
-    AI_ODD  = {1, 3, 5, 7, 9};
-    AI_EVEN = {2, 4, 6, 8};
-
-    /***********************************/
-
 }
 
 bool NumerBoard::update_board(const Move<int>& move){
     int x = move.get_x();
     int y = move.get_y();
-    char sym = move.get_symbol();
+    const int value = move.get_symbol();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+    if (!in_bounds(x, y) || board[x][y] != BLANK ||
+        value < 1 || value > 9 || std::find_if(
+            board.begin(), board.end(), [value](const auto& row) {
+                return std::find(row.begin(), row.end(), value) != row.end();
+            }) != board.end()) {
         return false;
     }
 
-    board[x][y] = sym;
+    board[x][y] = value;
     ++n_moves;
     return true;
 }
@@ -43,7 +30,8 @@ bool NumerBoard::undo_move(const Move<int>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+    if (!in_bounds(x, y) || board[x][y] == BLANK ||
+        board[x][y] != move.get_symbol()) {
         return false;
     }
 
@@ -53,18 +41,25 @@ bool NumerBoard::undo_move(const Move<int>& move) {
 }
 
 bool NumerBoard::is_win(const Player<int>& player) const {
-    int s = player.get_symbol();
-
     for (int i = 0; i < 3; ++i){
-
-        if ((board[i][0] + board[i][1] + board[i][2] == 15) ||
-            (board[0][i] + board[1][i] + board[2][i] == 15)){
-                return true;
-            }
+        const bool complete_row =
+            board[i][0] != BLANK && board[i][1] != BLANK && board[i][2] != BLANK;
+        const bool complete_column =
+            board[0][i] != BLANK && board[1][i] != BLANK && board[2][i] != BLANK;
+        if ((complete_row && board[i][0] + board[i][1] + board[i][2] == 15) ||
+            (complete_column && board[0][i] + board[1][i] + board[2][i] == 15)) {
+            return true;
+        }
     }
 
-    return (board[0][0] + board[1][1] + board[2][2] == 15) ||
-            (board[0][2] + board[1][1] + board[2][0] == 15);
+    const bool complete_main_diagonal =
+        board[0][0] != BLANK && board[1][1] != BLANK && board[2][2] != BLANK;
+    const bool complete_other_diagonal =
+        board[0][2] != BLANK && board[1][1] != BLANK && board[2][0] != BLANK;
+    return (complete_main_diagonal &&
+            board[0][0] + board[1][1] + board[2][2] == 15) ||
+           (complete_other_diagonal &&
+            board[0][2] + board[1][1] + board[2][0] == 15);
 }
 
 bool NumerBoard::is_draw(const Player<int>& player) const {
@@ -77,63 +72,27 @@ unique_ptr<Board<int>> NumerBoard::clone() const {
 
 vector<Move<int>> NumerBoard::get_valid_moves(int symbol) const {
     vector<Move<int>> moves;
-
-    /********************************************************/
-
-    if(symbol == 'O'){
-
-        moves.reserve(9*AI_ODD.size() - n_moves);
-
-        for (int i = 0; i < rows; ++i){
-            for (int j = 0; j < columns; ++j){
-
-                for(int k:AI_ODD){
-
-                    if (board[i][j] == BLANK) {
-
-                        moves.emplace_back(i, j, k);
-
-                    }
-
-                }
-
-            }
-        }
-
-    }else if(symbol == 'E'){
-
-        moves.reserve(9*AI_EVEN.size() - n_moves);
-
-        for (int i = 0; i < rows; ++i){
-            for (int j = 0; j < columns; ++j){
-
-                for(int k:AI_EVEN){
-
-                    if (board[i][j] == BLANK) {
-
-                        moves.emplace_back(i, j, k);
-
-                    }
-
-                }
-
-            }
-        }
-
+    if (symbol != 'O' && symbol != 'E') {
+        return moves;
     }
-    /**********************************************/
 
+    const int first = symbol == 'O' ? 1 : 2;
+    const int step = 2;
+    for (int value = first; value <= 9; value += step) {
+        const bool already_used = std::any_of(
+            board.begin(), board.end(), [value](const auto& row) {
+                return std::find(row.begin(), row.end(), value) != row.end();
+            });
+        if (already_used) continue;
 
-
-    // moves.reserve(9 - n_moves);
-
-    // for (int i = 0; i < rows; ++i){
-    //     for (int j = 0; j < columns; ++j){
-    //         if (board[i][j] == BLANK) {
-    //             moves.emplace_back(i, j, symbol);
-    //         }
-    //     }
-    // }
+        for (int i = 0; i < rows; ++i) {
+            for (int j = 0; j < columns; ++j) {
+                if (board[i][j] == BLANK) {
+                    moves.emplace_back(i, j, value);
+                }
+            }
+        }
+    }
     return moves;
 }
 
@@ -177,13 +136,7 @@ optional<Move<int>> NumerMinimaxPlayer::choose_move() {
             best_index = i;
         }
     }
-    Move<int> chosen = moves[best_index];
-
-
-    vector<int>& mine = (symbol == 'O') ? AI_ODD : AI_EVEN;
-    mine.erase(std::remove(mine.begin(), mine.end(), chosen.get_symbol()), mine.end());
-
-    return chosen;
+    return moves[best_index];
 }
 
 
@@ -282,63 +235,51 @@ array<shared_ptr<Player<int>>, 2> NumerConsolUI::setup_players() {
 }
 
 optional<Move<int>> NumerConsolUI::get_human_move(const Player<int>& player){
+    int x = -1;
+    int y = -1;
+    int number = 0;
+    const auto* board = player.get_board_ptr();
+    const bool is_odd_player = player.get_symbol() == 'O';
 
-    int x,y;
-
-    int num;
-
-    cout << "\n" << player.get_name() << " enter x and y (0 to 2): ";
-
-    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2 || (player.get_board_ptr() -> get_cell(x,y))) {
-
-        cin.ignore();
-
-        cout << "Invalid input. Please enter two numbers between 0 and 2 and no thing put in this cell: ";
-    }
-
-
-
-    if(player.get_symbol() == 'O'){
-
-        cout << "Enter an ODD number from 1 to 9 and you didn't choose it before: ";
-        cin.ignore();
-        cin.clear();
-        while(!(cin >> num) || num > 9 || num < 1 || num % 2 == 0 || std::find(ODD.begin(), ODD.end(), num) != ODD.end()){
-
-            cin.ignore();
-
+    while (true) {
+        cout << "\n" << player.get_name() << " enter row and column (0 to 2): ";
+        if (!(cin >> x >> y)) {
             cin.clear();
-
-            cout << "Enter an ODD number from 1 to 9 and you didn't choose it before: ";
-
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter two numbers from 0 to 2.\n";
+            continue;
         }
-
-        ODD.push_back(num);
-
+        if (x < 0 || x > 2 || y < 0 || y > 2 ||
+            !board || board->get_cell(x, y) != 0) {
+            cout << "That cell is invalid or already occupied.\n";
+            continue;
+        }
+        break;
     }
 
-    if(player.get_symbol() == 'E'){
-
-        cout << "Enter an even number from 2 to 8 and you didn't choose it before: ";
-
-        cin.clear();
-
-        while(!(cin >> num) || num < 2 || num > 8 || num % 2 != 0 || std::find(EVEN.begin(), EVEN.end(), num) != EVEN.end()){
-
+    const vector<int> allowed = is_odd_player
+        ? vector<int>{1, 3, 5, 7, 9}
+        : vector<int>{2, 4, 6, 8};
+    while (true) {
+        cout << "Choose an unused " << (is_odd_player ? "odd" : "even")
+             << " number (" << (is_odd_player ? "1, 3, 5, 7, 9" : "2, 4, 6, 8")
+             << "): ";
+        if (!(cin >> number)) {
             cin.clear();
-
-            cin.ignore();
-
-            cout << "Enter an even number from 2 to 8 and you didn't choose it before: ";
-
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter a valid number.\n";
+            continue;
         }
-
-        EVEN.push_back(num);
-
+        const auto& matrix = board->get_board_matrix();
+        const bool used = any_of(matrix.begin(), matrix.end(), [number](const auto& row) {
+            return find(row.begin(), row.end(), number) != row.end();
+        });
+        if (find(allowed.begin(), allowed.end(), number) == allowed.end() || used) {
+            cout << "That number is invalid or already used.\n";
+            continue;
+        }
+        break;
     }
 
-
-
-    return Move<int>(x, y, num);
-
+    return Move<int>(x, y, number);
 }

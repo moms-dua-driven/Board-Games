@@ -26,6 +26,8 @@ public:
 
     bool is_draw(const Player<char>& player) const override;
 
+    int get_score(char symbol) const;
+
     unique_ptr<Board<char>> clone() const override;
 
     vector<Move<char>> get_valid_moves(char symbol) const override;
