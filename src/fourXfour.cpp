@@ -1,5 +1,3 @@
-#pragma once
-
 #include "fourXfour.h"
 #include <algorithm>
 #include <iostream>
@@ -155,7 +153,9 @@ bool fourXfourBoard::is_win(const Player<char>& player) const {
 }
 
 bool fourXfourBoard::is_draw(const Player<char>& player) const {
-    return false;   //n_moves == 9 && !is_win(player);
+    const char opponent = player.get_symbol() == 'X' ? 'O' : 'X';
+    return get_valid_moves(player.get_symbol()).empty() ||
+           get_valid_moves(opponent).empty();
 }
 
 unique_ptr<Board<char>> fourXfourBoard::clone() const {

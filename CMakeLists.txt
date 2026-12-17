@@ -20,6 +20,7 @@ set(PROJECT_SOURCES
     src/Pyramid.cpp
     src/MemoryXO.cpp
     src/DiamondXO.cpp
+    src/fourXfour.cpp
 )
 
 add_executable(MyProject ${PROJECT_SOURCES})
@@ -57,6 +58,7 @@ if(BUILD_QT_GUI)
             src/Pyramid.cpp
             src/MemoryXO.cpp
             src/DiamondXO.cpp
+            src/fourXfour.cpp
             include/GuiController.h
             gui/gui.qrc
         )
