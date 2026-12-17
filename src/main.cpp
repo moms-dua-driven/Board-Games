@@ -12,6 +12,7 @@
 #include "MisereXO.h"
 #include "Pyramid.h"
 #include "MemoryXO.h"
+#include "DiamondXO.h"
 
 void play_connect4() {
   auto ui = std::make_shared<Connect4_ConsoleUI>();
@@ -100,6 +101,14 @@ void play_MemoryXO() {
   game.run();
 }
 
+void play_diamond_xo() {
+  auto ui = std::make_shared<DiamondXOConsoleUI>();
+  auto board = std::make_shared<DiamondXOBoard>();
+  auto players = ui->setup_players();
+  bgf::GameEngine<char> game(board, players, ui);
+  game.run();
+}
+
 int main() {
   while (true) {
     std::cout << "\n==============================\n"
@@ -115,6 +124,7 @@ int main() {
               << "8. Misere X-O (3x3)\n"
               << "9. Pyramid X-O\n"
               <<"10. Memory X-O\n"
+              << "11. Diamond X-O\n"
               << "0. Exit\n"
               << "Choose a game: ";
     int choice;
@@ -156,6 +166,9 @@ int main() {
         break;
       case 10:
         play_MemoryXO();
+        break;
+      case 11:
+        play_diamond_xo();
         break;
       default:
         std::cout << "Invalid choice. Try again.\n";
